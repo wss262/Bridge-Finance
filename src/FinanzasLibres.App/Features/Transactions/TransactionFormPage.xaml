@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FinanzasLibres.App.Features.Transactions"
+    xmlns:converters="clr-namespace:FinanzasLibres.App.Converters"
+    x:Class="FinanzasLibres.App.Features.Transactions.TransactionFormPage"
+    x:DataType="vm:TransactionFormViewModel"
+    Title="{Binding PageTitle}"
+    BackgroundColor="{StaticResource BackgroundDark}"
+    Shell.PresentationMode="ModalAnimated">
+
+    <ContentPage.Resources>
+        <converters:CategoryToIconConverter x:Key="CategoryToIcon" />
+        <converters:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- Type Selector -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    Text="💸 Gasto"
+                    Command="{Binding SelectTypeCommand}"
+                    CommandParameter="Gasto"
+                    BackgroundColor="{StaticResource DangerFaded}"
+                    TextColor="{StaticResource DangerLight}"
+                    FontFamily="InterSemiBold"
+                    CornerRadius="12"
+                    HeightRequest="48" />
+                <Button
+                    Grid.Column="1"
+                    Text="💰 Ingreso"
+                    Command="{Binding SelectTypeCommand}"
+                    CommandParameter="Ingreso"
+                    BackgroundColor="{StaticResource SuccessFaded}"
+                    TextColor="{StaticResource SuccessLight}"
+                    FontFamily="InterSemiBold"
+                    CornerRadius="12"
+                    HeightRequest="48" />
+            </Grid>
+
+            <!-- Amount -->
+            <Frame Style="{StaticResource CardFrame}" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Monto" Style="{StaticResource LabelCaption}" />
+                    <Entry
+                        Text="{Binding AmountText}"
+                        Placeholder="0.00"
+                        Keyboard="Numeric"
+                        Style="{StaticResource ModernEntry}"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        FontFamily="InterBold" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Date -->
+            <Frame Style="{StaticResource CardFrame}" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Fecha" Style="{StaticResource LabelCaption}" />
+                    <DatePicker
+                        Date="{Binding SelectedDate}"
+                        MaximumDate="{Binding MaxDate}"
+                        MinimumDate="{Binding MinDate}"
+                        FontSize="16" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Category Selector -->
+            <Frame Style="{StaticResource CardFrame}" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Categoría" Style="{StaticResource LabelCaption}" />
+                    <FlexLayout
+                        Wrap="Wrap"
+                        JustifyContent="Start"
+                        AlignItems="Start"
+                        BindableLayout.ItemsSource="{Binding Categories}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:Object">
+                                <Frame
+                                    Margin="0,0,8,8"
+                                    Padding="12,8"
+                                    CornerRadius="12"
+                                    HasShadow="False"
+                                    BackgroundColor="{StaticResource SurfaceVariantDark}"
+                                    BorderColor="{StaticResource BorderDefault}">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TransactionFormViewModel}}, Path=SelectCategoryCommand}"
+                                            CommandParameter="{Binding}" />
+                                    </Frame.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label
+                                            Text="{Binding Icon, Converter={StaticResource CategoryToIcon}}"
+                                            FontSize="16"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            Text="{Binding Name}"
+                                            Style="{StaticResource LabelBody}"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Comment -->
+            <Frame Style="{StaticResource CardFrame}" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="Comentario (opcional)" Style="{StaticResource LabelCaption}" />
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding CommentLength, StringFormat='{0}/200'}"
+                            Style="{StaticResource LabelCaption}"
+                            FontSize="10" />
+                    </Grid>
+                    <Editor
+                        Text="{Binding Comment}"
+                        Placeholder="Descripción del movimiento..."
+                        Style="{StaticResource ModernEditor}"
+                        HeightRequest="80"
+                        MaxLength="200" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Error Message -->
+            <Frame
+                BackgroundColor="{StaticResource DangerFaded}"
+                CornerRadius="12"
+                Padding="16"
+                HasShadow="False"
+                BorderColor="Transparent"
+                IsVisible="{Binding HasError}">
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    TextColor="{StaticResource DangerLight}"
+                    Style="{StaticResource LabelBody}" />
+            </Frame>
+
+            <!-- Save Button -->
+            <Button
+                Text="{Binding IsEditing, Converter={x:Null}, StringFormat='Guardar'}"
+                Style="{StaticResource PrimaryButton}"
+                Command="{Binding SaveCommand}"
+                IsEnabled="{Binding IsSaving, Converter={x:Null}}"
+                Margin="0,8,0,32" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FinanzasLibres.App.Resources.Styles.Colors">
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- BRIDGE-FINANCE — Design System Colors (Dark Mode)             -->
+    <!-- Palette harmonized with Mamau Kart brand:                     -->
+    <!-- Warm amber/golden (#D4A054), earthy brown (#8B6914),          -->
+    <!-- cream (#F5E6C8) — applied to Primary/Accent tones             -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Background Layers -->
+    <Color x:Key="BackgroundDark">#0D0D14</Color>
+    <Color x:Key="SurfaceDark">#16161F</Color>
+    <Color x:Key="SurfaceVariantDark">#1E1E2D</Color>
+    <Color x:Key="SurfaceElevatedDark">#262638</Color>
+
+    <!-- Primary Brand — Warm Amber/Golden (from brand image) -->
+    <Color x:Key="Primary">#D4A054</Color>
+    <Color x:Key="PrimaryLight">#E8C278</Color>
+    <Color x:Key="PrimaryDark">#A07830</Color>
+    <Color x:Key="PrimaryFaded">#D4A05425</Color>
+
+    <!-- Secondary — Earthy Brown (from brand image) -->
+    <Color x:Key="Secondary">#8B6914</Color>
+    <Color x:Key="SecondaryLight">#B8922E</Color>
+    <Color x:Key="SecondaryFaded">#8B691420</Color>
+
+    <!-- Accent — Warm Cream (from brand image) -->
+    <Color x:Key="Accent">#F5E6C8</Color>
+    <Color x:Key="AccentFaded">#F5E6C830</Color>
+
+    <!-- Semantic Colors -->
+    <Color x:Key="Success">#10B981</Color>
+    <Color x:Key="SuccessLight">#34D399</Color>
+    <Color x:Key="SuccessFaded">#10B98125</Color>
+    <Color x:Key="Danger">#EF4444</Color>
+    <Color x:Key="DangerLight">#F87171</Color>
+    <Color x:Key="DangerFaded">#EF444425</Color>
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="WarningFaded">#F59E0B25</Color>
+    <Color x:Key="Info">#3B82F6</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimary">#F5E6C8</Color>
+    <Color x:Key="TextSecondary">#A09880</Color>
+    <Color x:Key="TextTertiary">#6B6355</Color>
+    <Color x:Key="TextOnPrimary">#0D0D14</Color>
+
+    <!-- Category Colors -->
+    <Color x:Key="CategoryCasa">#6366F1</Color>
+    <Color x:Key="CategoryAlimentacion">#F59E0B</Color>
+    <Color x:Key="CategoryAutos">#10B981</Color>
+    <Color x:Key="CategoryPersonales">#EC4899</Color>
+
+    <!-- Borders & Dividers -->
+    <Color x:Key="BorderDefault">#2A2A3C</Color>
+    <Color x:Key="BorderFocused">#D4A054</Color>
+    <Color x:Key="Divider">#1A1A28</Color>
+
+    <!-- Brand Logo Ring -->
+    <Color x:Key="BrandRing">#D4A054</Color>
+    <Color x:Key="BrandRingGlow">#D4A05440</Color>
+
+    <!-- Overlays -->
+    <Color x:Key="OverlayDark">#00000080</Color>
+    <Color x:Key="Shimmer">#FFFFFF0A</Color>
+
+</ResourceDictionary>

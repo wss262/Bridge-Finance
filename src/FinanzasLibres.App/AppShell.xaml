@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FinanzasLibres.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dashboard="clr-namespace:FinanzasLibres.App.Features.Dashboard"
+    xmlns:transactions="clr-namespace:FinanzasLibres.App.Features.Transactions"
+    xmlns:goals="clr-namespace:FinanzasLibres.App.Features.Goals"
+    xmlns:settings="clr-namespace:FinanzasLibres.App.Features.Settings"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="{StaticResource SurfaceDark}"
+    Shell.TabBarForegroundColor="{StaticResource Primary}"
+    Shell.TabBarUnselectedColor="{StaticResource TextTertiary}">
+
+    <TabBar>
+        <ShellContent
+            Title="Dashboard"
+            Icon="{OnPlatform Default='dashboard.png'}"
+            ContentTemplate="{DataTemplate dashboard:DashboardPage}"
+            Route="dashboard" />
+
+        <ShellContent
+            Title="Movimientos"
+            Icon="{OnPlatform Default='transactions.png'}"
+            ContentTemplate="{DataTemplate transactions:TransactionListPage}"
+            Route="transactions" />
+
+        <ShellContent
+            Title="Metas"
+            Icon="{OnPlatform Default='goals.png'}"
+            ContentTemplate="{DataTemplate goals:GoalsPage}"
+            Route="goals" />
+
+        <ShellContent
+            Title="Ajustes"
+            Icon="{OnPlatform Default='settings.png'}"
+            ContentTemplate="{DataTemplate settings:SettingsPage}"
+            Route="settings" />
+    </TabBar>
+
+</Shell>

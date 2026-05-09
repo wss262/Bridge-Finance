@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FinanzasLibres.App.Features.Transactions"
+    xmlns:converters="clr-namespace:FinanzasLibres.App.Converters"
+    x:Class="FinanzasLibres.App.Features.Transactions.TransactionListPage"
+    x:DataType="vm:TransactionListViewModel"
+    Title="Movimientos"
+    BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ContentPage.Resources>
+        <converters:AmountToColorConverter x:Key="AmountToColor" />
+        <converters:CategoryToIconConverter x:Key="CategoryToIcon" />
+        <converters:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto">
+
+        <!-- ═══ HEADER ═══ -->
+        <VerticalStackLayout Padding="20,16,20,8">
+            <Label
+                Text="Movimientos"
+                Style="{StaticResource LabelTitle}" />
+            <Label
+                Text="{Binding CurrentMonthLabel}"
+                Style="{StaticResource LabelCaption}"
+                Margin="0,4,0,0" />
+        </VerticalStackLayout>
+
+        <!-- ═══ FILTERS ═══ -->
+        <HorizontalStackLayout
+            Grid.Row="1"
+            Spacing="8"
+            Padding="20,8,20,12">
+
+            <Button
+                Text="Todos"
+                Style="{StaticResource SecondaryButton}"
+                HeightRequest="36"
+                FontSize="12"
+                Padding="16,0"
+                Command="{Binding FilterChangedCommand}"
+                CommandParameter="Todos" />
+            <Button
+                Text="Ingresos"
+                Style="{StaticResource SecondaryButton}"
+                HeightRequest="36"
+                FontSize="12"
+                Padding="16,0"
+                Command="{Binding FilterChangedCommand}"
+                CommandParameter="Ingresos" />
+            <Button
+                Text="Gastos"
+                Style="{StaticResource SecondaryButton}"
+                HeightRequest="36"
+                FontSize="12"
+                Padding="16,0"
+                Command="{Binding FilterChangedCommand}"
+                CommandParameter="Gastos" />
+        </HorizontalStackLayout>
+
+        <!-- ═══ TRANSACTION LIST ═══ -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Transactions}"
+            SelectionMode="None"
+            Margin="20,0">
+
+            <!-- Empty State -->
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center"
+                    Spacing="12">
+                    <Label
+                        Text="💸"
+                        FontSize="48"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        Text="No hay movimientos"
+                        Style="{StaticResource LabelSubtitle}"
+                        HorizontalTextAlignment="Center" />
+                    <Label
+                        Text="Agrega tu primer ingreso o gasto"
+                        Style="{StaticResource LabelCaption}"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:Object">
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Execute">
+                                <SwipeItem
+                                    Text="Eliminar"
+                                    BackgroundColor="{StaticResource Danger}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TransactionListViewModel}}, Path=DeleteTransactionCommand}"
+                                    CommandParameter="{Binding}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Frame
+                            Style="{StaticResource CardFrame}"
+                            Padding="16"
+                            Margin="0,4">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TransactionListViewModel}}, Path=EditTransactionCommand}"
+                                    CommandParameter="{Binding}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="12">
+                                <!-- Category Icon -->
+                                <Frame
+                                    BackgroundColor="{StaticResource SurfaceVariantDark}"
+                                    CornerRadius="12"
+                                    Padding="10"
+                                    HasShadow="False"
+                                    BorderColor="Transparent"
+                                    VerticalOptions="Center">
+                                    <Label
+                                        Text="{Binding CategoryIcon, Converter={StaticResource CategoryToIcon}}"
+                                        FontSize="20"
+                                        HorizontalTextAlignment="Center" />
+                                </Frame>
+
+                                <!-- Details -->
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    Spacing="2">
+                                    <Label
+                                        Text="{Binding CategoryName}"
+                                        Style="{StaticResource LabelBody}"
+                                        FontAttributes="Bold" />
+                                    <Label
+                                        Text="{Binding Comment}"
+                                        Style="{StaticResource LabelCaption}"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="1" />
+                                    <Label
+                                        Text="{Binding FormattedDate}"
+                                        Style="{StaticResource LabelCaption}"
+                                        FontSize="10" />
+                                </VerticalStackLayout>
+
+                                <!-- Amount -->
+                                <Label
+                                    Grid.Column="2"
+                                    Text="{Binding FormattedAmount}"
+                                    Style="{StaticResource LabelBody}"
+                                    FontAttributes="Bold"
+                                    TextColor="{Binding Type, Converter={StaticResource AmountToColor}}"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- ═══ FAB (Add Button) ═══ -->
+        <Button
+            Grid.Row="3"
+            Text="＋ Agregar"
+            Style="{StaticResource PrimaryButton}"
+            Command="{Binding AddTransactionCommand}"
+            Margin="20,12,20,24"
+            Shadow="{OnPlatform Default={Shadow Brush={StaticResource Primary}, Offset='0,4', Radius=12, Opacity=0.4}}" />
+
+    </Grid>
+
+</ContentPage>

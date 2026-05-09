@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FinanzasLibres.App.Features.Settings"
+    x:Class="FinanzasLibres.App.Features.Settings.SettingsPage"
+    x:DataType="vm:SettingsViewModel"
+    Title="Ajustes"
+    BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="20">
+
+            <Label Text="⚙️ Ajustes" Style="{StaticResource LabelTitle}" />
+
+            <!-- Data Section -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Datos" Style="{StaticResource LabelSubtitle}" />
+
+                    <Button
+                        Text="📤 Exportar datos"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding ExportDataCommand}" />
+
+                    <Button
+                        Text="🗑️ Eliminar todos los datos"
+                        Style="{StaticResource DangerButton}"
+                        Command="{Binding ResetDataCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- About Section -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Acerca de" Style="{StaticResource LabelSubtitle}" />
+
+                    <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="8">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="Versión:" Style="{StaticResource LabelBody}" />
+                            <Label Text="{Binding AppVersion}" Style="{StaticResource LabelBody}" TextColor="{StaticResource PrimaryLight}" />
+                        </HorizontalStackLayout>
+
+                        <Label Grid.Row="1" Text="{Binding BuildInfo}" Style="{StaticResource LabelCaption}" />
+
+                        <Button
+                            Grid.Row="2"
+                            Text="ℹ️ Más información"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ShowAboutCommand}"
+                            Margin="0,4,0,0" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Footer -->
+            <VerticalStackLayout Spacing="4" Margin="0,24,0,32" HorizontalOptions="Center">
+                <Label Text="FinanzasLibres" Style="{StaticResource LabelCaption}" HorizontalTextAlignment="Center" FontAttributes="Bold" />
+                <Label Text="Hecho con 💜 para tu libertad financiera" Style="{StaticResource LabelCaption}" HorizontalTextAlignment="Center" FontSize="11" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

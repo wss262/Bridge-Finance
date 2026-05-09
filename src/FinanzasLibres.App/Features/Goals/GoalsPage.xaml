@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FinanzasLibres.App.Features.Goals"
+    x:Class="FinanzasLibres.App.Features.Goals.GoalsPage"
+    x:DataType="vm:GoalsViewModel"
+    Title="Metas"
+    BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="20">
+
+            <!-- Header -->
+            <Label Text="🎯 Configuración de Metas" Style="{StaticResource LabelTitle}" />
+            <Label Text="Ajusta tus parámetros para calcular tu libertad financiera" Style="{StaticResource LabelCaption}" />
+
+            <!-- IMO Display -->
+            <Frame Style="{StaticResource CardFrameElevated}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Tu IMO actual" Style="{StaticResource LabelCaption}" />
+                    <Label Text="{Binding FormattedIMO}" Style="{StaticResource LabelHero}" TextColor="{StaticResource PrimaryLight}" />
+                    <Label Text="Basado en tus gastos esenciales del mes" Style="{StaticResource LabelCaption}" FontSize="10" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Hours Configuration -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="⏰ Horas mensuales deseadas" Style="{StaticResource LabelSubtitle}" />
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="16">
+                        <Slider Minimum="40" Maximum="240" Value="{Binding MonthlyDesiredHours}" />
+                        <Label Grid.Column="1" Text="{Binding MonthlyDesiredHours, StringFormat='{0}h'}"
+                               Style="{StaticResource LabelBody}" FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryLight}" WidthRequest="50" />
+                    </Grid>
+                    <Label Text="{Binding HoursPerDay, StringFormat='≈ {0} (22 días laborales)'}"
+                           Style="{StaticResource LabelCaption}" />
+
+                    <Frame BackgroundColor="{StaticResource WarningFaded}" CornerRadius="12" Padding="12" HasShadow="False" BorderColor="Transparent">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="💰" FontSize="16" VerticalOptions="Center" />
+                            <VerticalStackLayout>
+                                <Label Text="Valor-Hora calculado" Style="{StaticResource LabelCaption}" FontSize="10" />
+                                <Label Text="{Binding FormattedHourlyRate}" Style="{StaticResource LabelBody}" FontAttributes="Bold" TextColor="{StaticResource Warning}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Emergency Fund Months -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🛡️ Fondo de Emergencia" Style="{StaticResource LabelSubtitle}" />
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="16">
+                        <Slider Minimum="3" Maximum="12" Value="{Binding EmergencyFundMonths}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding EmergencyFundMonths, StringFormat='{0} meses'}"
+                               Style="{StaticResource LabelBody}" FontAttributes="Bold"
+                               TextColor="{StaticResource Info}" WidthRequest="80" />
+                    </Grid>
+                    <Label Text="{Binding FormattedEmergencyTarget, StringFormat='Objetivo: {0}'}"
+                           Style="{StaticResource LabelBody}" TextColor="{StaticResource Info}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Independent Income -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="🌉 Ingreso independiente mensual" Style="{StaticResource LabelSubtitle}" />
+                    <Label Text="¿Cuánto generas actualmente como independiente?" Style="{StaticResource LabelCaption}" />
+                    <Entry Text="{Binding IndependentIncomeText}" Placeholder="0.00" Keyboard="Numeric"
+                           Style="{StaticResource ModernEntry}" FontSize="20" FontAttributes="Bold" />
+                    <Frame BackgroundColor="{StaticResource SuccessFaded}" CornerRadius="12" Padding="12" HasShadow="False" BorderColor="Transparent">
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="📊" FontSize="16" VerticalOptions="Center" />
+                            <VerticalStackLayout>
+                                <Label Text="Puente de Ingresos" Style="{StaticResource LabelCaption}" FontSize="10" />
+                                <Label Text="{Binding FormattedBridgePercentage}" Style="{StaticResource LabelBody}" FontAttributes="Bold" TextColor="{StaticResource SuccessLight}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Save -->
+            <Button Text="Guardar configuración" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" />
+            <Label Text="{Binding SaveStatus}" Style="{StaticResource LabelCaption}" HorizontalTextAlignment="Center" />
+
+            <!-- Spacer -->
+            <BoxView HeightRequest="24" Color="Transparent" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

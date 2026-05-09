@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FinanzasLibres.App.Features.Dashboard"
+    xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+    xmlns:converters="clr-namespace:FinanzasLibres.App.Converters"
+    x:Class="FinanzasLibres.App.Features.Dashboard.DashboardPage"
+    x:DataType="vm:DashboardViewModel"
+    Title="Dashboard"
+    BackgroundColor="{StaticResource BackgroundDark}">
+
+    <ContentPage.Resources>
+        <converters:PercentageToProgressConverter x:Key="PercentageToProgress" />
+        <converters:HexToColorConverter x:Key="HexToColor" />
+        <converters:CategoryToIconConverter x:Key="CategoryToIcon" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="20">
+
+            <!-- ═══ HEADER WITH BRAND LOGO ═══ -->
+            <Grid ColumnDefinitions="*, Auto" Padding="0,8,0,0">
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label
+                        Text="{Binding Greeting}"
+                        Style="{StaticResource LabelTitle}" />
+                    <Label
+                        Text="Bridge-Finance"
+                        Style="{StaticResource LabelCaption}"
+                        TextColor="{StaticResource Primary}"
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        Margin="0,2,0,0" />
+                    <Label
+                        Text="{Binding CurrentMonth, StringFormat='📅 {0}'}"
+                        Style="{StaticResource LabelCaption}"
+                        Margin="0,2,0,0" />
+                </VerticalStackLayout>
+
+                <!-- Circular Brand Logo Container -->
+                <Border
+                    Grid.Column="1"
+                    StrokeShape="RoundRectangle 30"
+                    Stroke="{StaticResource BrandRing}"
+                    StrokeThickness="2.5"
+                    BackgroundColor="{StaticResource BrandRingGlow}"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End"
+                    Shadow="{Shadow Brush={StaticResource BrandRing}, Offset='0,2', Radius=10, Opacity=0.35}">
+                    <Image
+                        Source="{StaticResource BrandLogo}"
+                        Aspect="AspectFill"
+                        WidthRequest="56"
+                        HeightRequest="56" />
+                </Border>
+            </Grid>
+
+            <!-- Net Balance Pill -->
+            <Frame
+                BackgroundColor="{StaticResource PrimaryFaded}"
+                CornerRadius="20"
+                Padding="16,8"
+                HasShadow="False"
+                BorderColor="{StaticResource BorderDefault}"
+                HorizontalOptions="Start">
+                <HorizontalStackLayout Spacing="6">
+                    <Label
+                        Text="Balance:"
+                        Style="{StaticResource LabelCaption}"
+                        VerticalOptions="Center"
+                        FontSize="11" />
+                    <Label
+                        Text="{Binding FormattedNetBalance}"
+                        Style="{StaticResource LabelBody}"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource PrimaryLight}"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- ═══ INCOME & EXPENSE SUMMARY ═══ -->
+            <Grid ColumnDefinitions="*,16,*" Margin="0,8,0,0">
+                <!-- Income Card -->
+                <Frame Style="{StaticResource CardFrame}" Grid.Column="0">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Ingresos" Style="{StaticResource LabelCaption}" />
+                        <Label
+                            Text="{Binding FormattedTotalIncome}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            FontFamily="InterBold"
+                            TextColor="{StaticResource Success}" />
+                        <Label Text="este mes" Style="{StaticResource LabelCaption}" FontSize="10" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Expense Card -->
+                <Frame Style="{StaticResource CardFrame}" Grid.Column="2">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Gastos" Style="{StaticResource LabelCaption}" />
+                        <Label
+                            Text="{Binding FormattedTotalExpenses}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            FontFamily="InterBold"
+                            TextColor="{StaticResource Danger}" />
+                        <Label Text="este mes" Style="{StaticResource LabelCaption}" FontSize="10" />
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- ═══ IMO CARD ═══ -->
+            <Frame Style="{StaticResource CardFrameElevated}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Frame
+                            BackgroundColor="{StaticResource PrimaryFaded}"
+                            CornerRadius="12"
+                            Padding="8"
+                            HasShadow="False"
+                            BorderColor="Transparent">
+                            <Label Text="💎" FontSize="20" />
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0">
+                            <Label Text="Ingreso Mínimo Operativo" Style="{StaticResource LabelCaption}" />
+                            <Label Text="IMO = Gastos esenciales × 1.3" Style="{StaticResource LabelCaption}" FontSize="10" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Label
+                        Text="{Binding FormattedIMO}"
+                        Style="{StaticResource LabelHero}"
+                        TextColor="{StaticResource PrimaryLight}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <VerticalStackLayout>
+                            <Label Text="IOD (diario)" Style="{StaticResource LabelCaption}" FontSize="10" />
+                            <Label
+                                Text="{Binding FormattedIOD}"
+                                Style="{StaticResource LabelBody}"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label
+                                Text="{Binding MonthlyDesiredHours, StringFormat='Valor-Hora ({0}h/mes)'}"
+                                Style="{StaticResource LabelCaption}" FontSize="10" />
+                            <Label
+                                Text="{Binding FormattedHourlyRate}"
+                                Style="{StaticResource LabelBody}"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource Warning}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ═══ INCOME BRIDGE ═══ -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="🌉" FontSize="20" VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            Text="Puente de Ingresos"
+                            Style="{StaticResource LabelSubtitle}"
+                            Margin="8,0,0,0"
+                            VerticalOptions="Center" />
+                        <Frame
+                            Grid.Column="2"
+                            BackgroundColor="{StaticResource SuccessFaded}"
+                            CornerRadius="16"
+                            Padding="12,6"
+                            HasShadow="False"
+                            BorderColor="Transparent">
+                            <Label
+                                Text="{Binding FormattedBridgePercentage}"
+                                FontFamily="InterBold"
+                                FontSize="14"
+                                TextColor="{StaticResource SuccessLight}" />
+                        </Frame>
+                    </Grid>
+
+                    <!-- Progress Bar -->
+                    <Grid RowDefinitions="Auto, Auto" RowSpacing="6">
+                        <ProgressBar
+                            Progress="{Binding BridgeProgress}"
+                            Style="{StaticResource BridgeProgressBar}" />
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*">
+                            <Label Text="Empleo" Style="{StaticResource LabelCaption}" FontSize="10" />
+                            <Label
+                                Grid.Column="1"
+                                Text="Independiente"
+                                Style="{StaticResource LabelCaption}"
+                                FontSize="10"
+                                HorizontalTextAlignment="End" />
+                        </Grid>
+                    </Grid>
+
+                    <Label
+                        Text="{Binding BridgeStatus}"
+                        Style="{StaticResource LabelCaption}"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ═══ EXPENSE DISTRIBUTION CHART ═══ -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="📊 Distribución de Gastos" Style="{StaticResource LabelSubtitle}" />
+
+                    <lvc:PieChart
+                        Series="{Binding ExpenseSeries}"
+                        HeightRequest="220"
+                        LegendPosition="Bottom"
+                        LegendTextPaint="{x:Null}"
+                        IsVisible="{Binding IsLoading, Converter={StaticResource InvertBoolConverter}}" />
+
+                    <!-- Category Legend -->
+                    <CollectionView
+                        ItemsSource="{Binding CategoryBreakdown}"
+                        SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:Object">
+                                <Grid ColumnDefinitions="Auto, *, Auto" Padding="0,6" ColumnSpacing="12">
+                                    <BoxView
+                                        WidthRequest="12"
+                                        HeightRequest="12"
+                                        CornerRadius="6"
+                                        Color="{Binding CategoryColor, Converter={StaticResource HexToColor}}"
+                                        VerticalOptions="Center" />
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="{Binding CategoryName}"
+                                        Style="{StaticResource LabelBody}"
+                                        VerticalOptions="Center" />
+                                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="End">
+                                        <Label
+                                            Text="{Binding FormattedAmount}"
+                                            Style="{StaticResource LabelBody}"
+                                            FontAttributes="Bold"
+                                            HorizontalTextAlignment="End" />
+                                        <Label
+                                            Text="{Binding FormattedPercentage}"
+                                            Style="{StaticResource LabelCaption}"
+                                            HorizontalTextAlignment="End" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ═══ EMERGENCY FUND ═══ -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,24">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Text="🛡️" FontSize="20" VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="1"
+                            Text="Fondo de Emergencia"
+                            Style="{StaticResource LabelSubtitle}"
+                            Margin="8,0,0,0"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Label
+                        Text="{Binding EmergencyFundMonths, StringFormat='Objetivo: {0} meses de IMO'}"
+                        Style="{StaticResource LabelCaption}" />
+                    <Label
+                        Text="{Binding FormattedEmergencyTarget}"
+                        Style="{StaticResource LabelMoney}"
+                        TextColor="{StaticResource Info}" />
+                    <Label
+                        Text="{Binding FormattedEmergencyRange, StringFormat='Rango recomendado: {0}'}"
+                        Style="{StaticResource LabelCaption}"
+                        FontSize="11" />
+
+                    <Button
+                        Text="Configurar metas →"
+                        Style="{StaticResource SecondaryButton}"
+                        Command="{Binding NavigateToGoalsCommand}"
+                        Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
